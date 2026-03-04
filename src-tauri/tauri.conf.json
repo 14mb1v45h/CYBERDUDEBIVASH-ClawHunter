@@ -1,0 +1,19 @@
+{
+  "productName": "CYBERDUDEBIVASH ClawHunter",
+  "version": "1.0.0",
+  "identifier": "com.cyberdudebivash.clawhunter",
+  "build": {
+    "distDir": "../dist",
+    "devPath": "http://localhost:5173"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "CYBERDUDEBIVASH ClawHunter™",
+        "width": 980,
+        "height": 720,
+        "resizable": true
+      }
+    ]
+  }
+}

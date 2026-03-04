@@ -1,0 +1,55 @@
+{
+  "version": "2026-03-03",
+  "family": "Claw",
+  "description": "CYBERDUDEBIVASH ClawHunter™ known & heuristic signatures for kilobyte-class agentic threats",
+  "updated": "2026-03-03T18:30:00Z",
+  "signatures": [
+    {
+      "name": "NullClaw-v1",
+      "type": "exact",
+      "pattern": "NullClaw_MAGIC_678KB_ZIG",
+      "size_range": [670000, 690000],
+      "entropy_min": 7.1,
+      "comment": "Static Zig binary ~678 KB"
+    },
+    {
+      "name": "ZeroClaw",
+      "type": "heuristic",
+      "size_max": 150000,
+      "entropy_min": 7.4,
+      "imports": ["zig_builtin", "std.mem", "std.crypto"],
+      "comment": "Sub-150 KB variants"
+    },
+    {
+      "name": "PicoClaw",
+      "type": "behavioral",
+      "gpio_access": true,
+      "low_ram": true,
+      "max_ram_kb": 350,
+      "comment": "Microcontroller / ESP32 style agents"
+    },
+    {
+      "name": "GenericClaw",
+      "type": "statistical",
+      "min_entropy": 7.3,
+      "max_size_kb": 2048,
+      "suspicious_strings": [
+        "agentic", "vtable", "subagent", "ollama", "gpt-oss",
+        "Landlock", "Firejail", "ZigEP"
+      ],
+      "comment": "Catch-all for unknown Claw-like agents"
+    }
+  ],
+  "behavioral_rules": [
+    {
+      "rule_id": "B001",
+      "description": "Unusually small process with high entropy + Zig-like strings",
+      "weight": 85
+    },
+    {
+      "rule_id": "B002",
+      "description": "Local LLM dropper pattern (ollama / gpt-oss reference)",
+      "weight": 95
+    }
+  ]
+}
